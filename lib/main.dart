@@ -21,7 +21,7 @@ class _HomeState extends State<Home> {
         title: Center(child: Text('Counter App')),
         backgroundColor: Colors.pink[100],
       ),
-      // 👇 This adds the 3-lines menu automatically
+      // This adds the 3-lines menu
       drawer: Drawer(
         child: ListView(
           padding: EdgeInsets.zero,
@@ -51,8 +51,6 @@ class _HomeState extends State<Home> {
       ),
 
       body: Column(
-        // mainAxisAlignment: MainAxisAlignment.center,
-        // crossAxisAlignment: CrossAxisAlignment.center, // center vertically
         children: [
           Container(
             child: Text(
@@ -82,7 +80,7 @@ class _HomeState extends State<Home> {
 
 class AboutUsPage extends StatelessWidget {
   const AboutUsPage({super.key});
-  // 👇 function to open links
+  // function to open links
   Future<void> _launchURL(String url) async {
     final Uri uri = Uri.parse(url);
     if (!await launchUrl(uri, mode: LaunchMode.externalApplication)) {
@@ -90,11 +88,12 @@ class AboutUsPage extends StatelessWidget {
     }
   }
 
+  //function to open email
   Future<void> _launchEmail() async {
     final Uri emailUri = Uri(
       scheme: 'mailto',
-      path: 'yourmail@example.com', // <-- your email here
-      query: 'subject=Hello&body=I want to contact you.',
+      path: 'alihassann0069@gmail.com',
+      query: 'subject=Hello&body=I want to contact with you.',
     );
 
     if (await canLaunchUrl(emailUri)) {
